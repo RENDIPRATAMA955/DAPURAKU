@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DAPURAKU — martabak manis dan martabak telur, dibuat hangat untuk menemani harimu.">
+  <title>DAPURAKU — Martabak Hangat, Bikin Nagih</title>
+  <style>
+    :root{--ink:#28231f;--muted:#756b63;--cream:#fffaf3;--paper:#fff;--orange:#d96c32;--orange-dark:#b95020;--line:#eee3d7;--green:#287a4b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+    header{background:#fffaf3eF;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--orange)}
+    .navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.cart-pill{border:0;background:var(--ink);color:white;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer}
+    .hero{padding:76px 0 62px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .eyebrow{display:inline-block;color:var(--orange-dark);background:#f9e7d9;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-.055em;margin:20px 0}.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:480px}
+    .cta{display:inline-block;background:var(--orange);color:white;padding:14px 21px;border-radius:12px;font-weight:800;margin-top:14px;box-shadow:0 8px 20px #d96c3230}.cta:hover{background:var(--orange-dark)}
+    .hero-art{min-height:350px;border-radius:28px;background:linear-gradient(145deg,#f6d5ad,#e9a46e);display:grid;place-items:center;position:relative;overflow:hidden}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #fff8;width:280px;height:280px;border-radius:50%}.hero-art:after{width:360px;height:360px}
+    .martabak-emoji{font-size:clamp(150px,22vw,245px);filter:drop-shadow(0 18px 12px #75401f35);z-index:1}
+    .art-note{position:absolute;bottom:20px;left:22px;background:#fffdf3eF;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:800;z-index:2}
+    section{padding:48px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section-head h2{font-size:32px;letter-spacing:-.04em;margin:0 0 7px}.section-head p{color:var(--muted);margin:0}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 8px 24px #49321a08}
+    .product-art{height:170px;border-radius:14px;background:#f8eadb;display:grid;place-items:center;font-size:88px}.product h3{margin:16px 0 6px;font-size:18px}.product p{color:var(--muted);font-size:13px;line-height:1.5;min-height:40px;margin:0}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px}.price{font-weight:900;font-size:17px}.add{border:0;background:var(--ink);color:white;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.add:hover{background:var(--orange)}
+    .about{background:#f6eee4;border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.about h2{font-size:28px;letter-spacing:-.04em;margin:0 0 10px}.about p{color:var(--muted);line-height:1.7;margin:0}.about-mark{font-size:80px;text-align:center}
+    footer{margin-top:55px;background:#28231f;color:#fff;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#c8bdb2}
+    .overlay{position:fixed;inset:0;background:#17120fb0;z-index:10;display:none;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:white;width:min(430px,100%);height:100%;padding:24px;overflow:auto;box-shadow:-10px 0 35px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h2{margin:0}.close{border:0;background:#f2eee9;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}.cart-items{margin:25px 0}.cart-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:14px 0;gap:12px}.cart-row small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:white;border-radius:7px;width:28px;height:28px;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:900;font-size:19px;padding:18px 0;border-top:1px solid var(--line)}.checkout{width:100%;border:0;background:var(--green);color:white;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:35px 0}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:50px 0 35px;gap:28px}.hero-art{min-height:260px}.products{grid-template-columns:1fr 1fr}.product-art{height:135px;font-size:68px}.about{grid-template-columns:1fr}.about-mark{display:none}}
+    @media(max-width:480px){.wrap{width:min(100% - 28px,1100px)}.products{grid-template-columns:1fr}.product-art{height:175px;font-size:82px}.section-head{align-items:start;flex-direction:column}.foot{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a class="brand" href="#">DAPUR<span>AKU</span>.</a>
+    <nav class="navlinks"><a href="#menu">Menu</a><a href="#tentang">Tentang Kami</a></nav>
+    <button class="cart-pill" onclick="toggleCart(true)">Keranjang (<span id="cart-count">0</span>)</button>
+  </div></header>
+  <main>
+    <div class="wrap hero">
+      <div><span class="eyebrow">Hangat • Manis • Gurih</span><h1>Martabak enak,<br>teman setiap waktu.</h1>
+        <p>Dari martabak manis yang lembut sampai martabak telur yang gurih. Dibuat saat dipesan, supaya sampai ke kamu tetap nikmat.</p>
+        <a class="cta" href="#menu">Lihat Menu</a>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi martabak"><div class="martabak-emoji">🥞</div><div class="art-note">Dibuat hangat setiap hari</div></div>
+    </div>
+    <section class="wrap" id="menu">
+      <div class="section-head"><div><h2>Menu favorit</h2><p>Pilih yang kamu suka, lalu masukkan ke keranjang.</p></div></div>
+      <div class="products" id="products"></div>
+    </section>
+    <section class="wrap" id="tentang">
+      <div class="about"><div><h2>Dari dapur kami untuk kamu.</h2><p>DAPURAKU menyajikan martabak dengan bahan pilihan dan dibuat setelah pesanan masuk. Terima kasih sudah mendukung usaha kami!</p></div><div class="about-mark">❤️🥞</div></div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><div class="brand">DAPUR<span>AKU</span>.</div><small>© 2026 DAPURAKU. Dibuat dengan sepenuh hati.</small></div></footer>
+  <div class="overlay" id="overlay" onclick="if(event.target===this)toggleCart(false)">
+    <aside class="drawer"><div class="drawer-head"><h2>Keranjang belanja</h2><button class="close" onclick="toggleCart(false)" aria-label="Tutup">×</button></div>
+      <div class="cart-items" id="cart-items"></div><div class="total"><span>Total</span><span id="total">Rp0</span></div>
+      <button class="checkout" onclick="checkout()">Pesan via WhatsApp</button>
+      <p class="hint">Untuk mengaktifkan pemesanan, masukkan nomor WhatsApp toko saat diminta. Harga dan menu di halaman ini masih contoh dan bisa disesuaikan.</p>
+    </aside>
+  </div>
+  <script>
+    const products = [
+      {id:1,name:"Martabak Manis Cokelat",desc:"Adonan lembut dengan taburan cokelat melimpah.",price:30000,emoji:"🍫"},
+      {id:2,name:"Martabak Manis Keju",desc:"Perpaduan manis dan gurih dengan keju pilihan.",price:35000,emoji:"🧀"},
+      {id:3,name:"Martabak Telur Spesial",desc:"Isian telur, daun bawang, dan bumbu gurih.",price:32000,emoji:"🍳"}
+    ];
+    const cart = {};
+    const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+    function renderProducts(){
+      document.getElementById("products").innerHTML = products.map(p => `
+        <article class="product"><div class="product-art">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p>
+        <div class="product-bottom"><span class="price">${rupiah(p.price)}</span><button class="add" onclick="addToCart(${p.id})">+ Tambah</button></div></article>`).join("");
+    }
+    function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();document.getElementById("cart-count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+    function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart();document.getElementById("cart-count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+    function renderCart(){
+      const entries=products.filter(p=>cart[p.id]);const el=document.getElementById("cart-items");
+      el.innerHTML=entries.length?entries.map(p=>`<div class="cart-row"><div><strong>${p.name}</strong><small>${rupiah(p.price)} / item</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${cart[p.id]}</b><button onclick="changeQty(${p.id},1)">+</button></div></div>`).join(""):'<div class="empty">Keranjang masih kosong.<br>Yuk pilih martabak favoritmu!</div>';
+      document.getElementById("total").textContent=rupiah(entries.reduce((sum,p)=>sum+p.price*cart[p.id],0));
+    }
+    function toggleCart(open){document.getElementById("overlay").classList.toggle("open",open)}
+    function checkout(){
+      const entries=products.filter(p=>cart[p.id]);if(!entries.length){alert("Keranjang masih kosong.");return}
+      const phone=prompt("Masukkan nomor WhatsApp toko (contoh: 6281234567890):");if(!phone)return;
+      const number=phone.replace(/\D/g,"");if(number.length<9){alert("Nomor WhatsApp belum valid.");return}
+      const lines=entries.map(p=>"- "+p.name+" x"+cart[p.id]+" = "+rupiah(p.price*cart[p.id]));
+      const total=entries.reduce((sum,p)=>sum+p.price*cart[p.id],0);
+      const message="Halo DAPURAKU, saya mau pesan:\n"+lines.join("\n")+"\nTotal: "+rupiah(total)+"\n\nNama:\nAlamat:";
+      window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank","noopener");
+    }
+    renderProducts();renderCart();
+  </script>
+</body>
+</html>
