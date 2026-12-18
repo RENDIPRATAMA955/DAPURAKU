@@ -56,8 +56,8 @@
   <div class="overlay" id="overlay" onclick="if(event.target===this)toggleCart(false)">
     <aside class="drawer"><div class="drawer-head"><h2>Keranjang belanja</h2><button class="close" onclick="toggleCart(false)" aria-label="Tutup">×</button></div>
       <div class="cart-items" id="cart-items"></div><div class="total"><span>Total</span><span id="total">Rp0</span></div>
-      <button class="checkout" onclick="checkout()">Pesan via WhatsApp</button>
-      <p class="hint">Untuk mengaktifkan pemesanan, masukkan nomor WhatsApp toko saat diminta. Harga dan menu di halaman ini masih contoh dan bisa disesuaikan.</p>
+      <button class="checkout" onclick="checkout()">Salin Template Pesanan</button>
+      <p class="hint">Tekan tombol di atas untuk menyalin rincian pesanan. Buka DM Instagram penjual, lalu tempel dan kirim pesan tersebut.</p>
     </aside>
   </div>
   <script>
@@ -81,14 +81,23 @@
       document.getElementById("total").textContent=rupiah(entries.reduce((sum,p)=>sum+p.price*cart[p.id],0));
     }
     function toggleCart(open){document.getElementById("overlay").classList.toggle("open",open)}
-    function checkout(){
-      const entries=products.filter(p=>cart[p.id]);if(!entries.length){alert("Keranjang masih kosong.");return}
-      const phone=prompt("Masukkan nomor WhatsApp toko (contoh: 6281234567890):");if(!phone)return;
-      const number=phone.replace(/\D/g,"");if(number.length<9){alert("Nomor WhatsApp belum valid.");return}
+    async function checkout(){
+      const entries=products.filter(p=>cart[p.id]);
+      if(!entries.length){alert("Keranjang masih kosong.");return}
       const lines=entries.map(p=>"- "+p.name+" x"+cart[p.id]+" = "+rupiah(p.price*cart[p.id]));
       const total=entries.reduce((sum,p)=>sum+p.price*cart[p.id],0);
-      const message="Halo DAPURAKU, saya mau pesan:\n"+lines.join("\n")+"\nTotal: "+rupiah(total)+"\n\nNama:\nAlamat:";
-      window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank","noopener");
+      const message="Halo DAPURAKU, saya ingin memesan:\\n\\n"+lines.join("\\n")+"\\n\\nTotal: "+rupiah(total)+"\\n\\nNama: \\nNo. HP: \\nAlamat / pengambilan: \\nCatatan: ";
+      try{
+        await navigator.clipboard.writeText(message);
+        alert("Template pesanan berhasil disalin! Buka DM Instagram penjual, tempel pesan, lalu kirim.");
+      }catch(error){
+        const field=document.createElement("textarea");
+        field.value=message;field.style.position="fixed";field.style.opacity="0";
+        document.body.appendChild(field);field.select();
+        const copied=document.execCommand("copy");field.remove();
+        if(copied) alert("Template pesanan berhasil disalin! Buka DM Instagram penjual, tempel pesan, lalu kirim.");
+        else alert("Gagal menyalin otomatis. Silakan coba lagi melalui browser lain.");
+      }
     }
     renderProducts();renderCart();
   </script>
